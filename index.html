@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>360Partners — Elite Fractional & Full-Time Talent</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+--teal:#0e2a2f;--tl2:#13353b;--td:#0a2025;
+--ac:#1a8a7d;--ab:#2ec4b6;
+--sal:#d4856a;
+--w:#fff;--off:#f8f7f4;
+--tx:#1a1a1a;--tb:#4a4a4a;--tl:#c5d4cc;--tm:#7a9a8e;
+--bl:#e8e8e4;--bd:rgba(255,255,255,.08);
+--sf:'Cormorant Garamond',Georgia,serif;
+--sn:'DM Sans',-apple-system,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--teal);color:var(--tx);font-family:var(--sn);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* ═══ PRELOADER ═══ */
+#preloader{position:fixed;inset:0;z-index:9999;background:var(--teal);display:flex;align-items:center;justify-content:center;transition:opacity .6s ease,visibility .6s ease}
+#preloader.hide{opacity:0;visibility:hidden}
+.pl-text{font-family:var(--sn);font-size:1.2rem;font-weight:700;color:var(--w);opacity:0;animation:plPulse 1.2s ease .2s forwards}
+.pl-text span{display:block}
+@keyframes plPulse{0%{opacity:0;transform:translateY(10px)}50%{opacity:1;transform:translateY(0)}100%{opacity:1}}
+
+/* ═══ NAV ═══ */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:1rem 2.5rem;background:transparent;transition:all .4s ease;transform:translateY(-100%);opacity:0}
+nav.show{transform:translateY(0);opacity:1}
+nav.scrolled{background:rgba(14,42,47,.97);backdrop-filter:blur(12px)}
+.nl{font-family:var(--sn);font-size:1rem;font-weight:700;color:var(--w);text-decoration:none;line-height:1.2;cursor:pointer}
+.nl span{display:block}
+.nr{display:flex;align-items:center;gap:2rem}
+.nr a{font-size:.87rem;font-weight:400;color:var(--tl);text-decoration:none;transition:color .3s;cursor:pointer}
+.nr a:hover,.nr a.act{color:var(--w)}
+.nr .cta{padding:.45rem 1.2rem;border:1.5px solid var(--w);border-radius:3px;font-weight:500;transition:all .3s}
+.nr .cta:hover{background:var(--w);color:var(--teal)}
+
+/* ═══ PAGES ═══ */
+.page{display:none}
+.page.active{display:block;animation:pgIn .6s ease forwards}
+@keyframes pgIn{from{opacity:0}to{opacity:1}}
+
+/* ═══ HERO ═══ */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;background:var(--teal)}
+
+/* Background with Ken Burns */
+.hero-bg{position:absolute;inset:-20px;background-size:cover;background-position:center;transform:scale(1.15);opacity:0;transition:none}
+.hero-bg.animate{animation:kenBurns 20s ease forwards}
+@keyframes kenBurns{0%{opacity:0;transform:scale(1.2)}15%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+
+.hero-grad{position:absolute;inset:0;background:linear-gradient(to right,rgba(14,42,47,.65) 0%,rgba(14,42,47,.25) 40%,transparent 55%);z-index:1}
+
+/* Arcs with draw-in animation */
+.arc{position:absolute;border-radius:50%;pointer-events:none;z-index:2;opacity:0}
+.arc1{right:2%;top:50%;transform:translateY(-50%);width:700px;height:700px;border:1px solid rgba(255,255,255,.12)}
+.arc2{right:2%;top:50%;transform:translateY(-50%);width:560px;height:560px;border:1px solid rgba(255,255,255,.06)}
+.arc.draw{animation:arcDraw 2s ease forwards}
+@keyframes arcDraw{0%{opacity:0;transform:translateY(-50%) scale(.85)}100%{opacity:1;transform:translateY(-50%) scale(1)}}
+
+/* Hero content stagger */
+.hero-c{position:relative;z-index:3;padding:8rem 3rem 4rem;max-width:620px}
+
+/* Individual letter/word animation for h1 */
+.hero h1{font-family:var(--sf);font-size:clamp(4rem,8vw,7rem);font-weight:300;line-height:.93;letter-spacing:-.03em;color:var(--w);margin-bottom:1.5rem;overflow:hidden}
+.h1-line{display:block;overflow:hidden}
+.h1-text{display:block;transform:translateY(110%);opacity:0;transition:none}
+.h1-text.show{animation:textReveal .9s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes textReveal{0%{transform:translateY(110%);opacity:0}100%{transform:translateY(0);opacity:1}}
+
+.hero-sub{font-size:1rem;font-weight:300;color:var(--tl);line-height:1.65;max-width:420px;margin-bottom:2.5rem;opacity:0;transform:translateY(25px)}
+.hero-sub.show{animation:fadeUp .8s ease forwards}
+
+.hero-links{display:flex;gap:0;flex-wrap:wrap;opacity:0;transform:translateY(25px)}
+.hero-links.show{animation:fadeUp .8s ease forwards}
+
+.hl{display:flex;align-items:center;gap:.6rem;padding:1rem 1.8rem;font-size:.9rem;color:var(--w);text-decoration:none;border-bottom:2px solid transparent;transition:all .3s;cursor:pointer;opacity:0;transform:translateY(15px)}
+.hl.show{animation:fadeUp .6s ease forwards}
+.hl:hover{background:rgba(255,255,255,.05)}
+.hl.act{background:rgba(255,255,255,.07);border-bottom-color:var(--sal)}
+.hl .a{transition:transform .3s}.hl:hover .a{transform:translateX(3px)}
+
+.hero-loc{position:absolute;bottom:1.5rem;right:2.5rem;font-size:.75rem;color:var(--tm);z-index:3;opacity:0}
+.hero-loc.show{animation:fadeUp .6s ease forwards}
+
+@keyframes fadeUp{0%{opacity:0;transform:translateY(25px)}100%{opacity:1;transform:translateY(0)}}
+
+/* ═══ WHITE SECTIONS ═══ */
+.ws{padding:7rem 3rem;background:var(--w)}
+.ws.alt{background:var(--off)}
+.ws-inner{max-width:1200px;margin:0 auto}
+.sl{font-size:.73rem;letter-spacing:.3em;margin-bottom:.75rem}
+.sl.sal{color:var(--sal)}.sl.tl{color:var(--ab)}.sl.gr{color:#999}
+.st{font-family:var(--sf);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:300;line-height:1.2;color:var(--tx)}.st .sa{color:var(--sal)}.st .ta{color:var(--ab)}
+.big-s{font-family:var(--sf);font-size:clamp(1.6rem,2.8vw,2.3rem);font-weight:300;line-height:1.3;color:var(--teal);max-width:850px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3.5rem}
+.g3 p{font-size:.95rem;line-height:1.75;color:#555;margin-bottom:1.2rem}
+.g3 strong{font-weight:600;color:var(--tx)}
+
+/* Link list */
+.ll{display:grid;grid-template-columns:1fr 1.3fr;gap:3rem;max-width:1200px;margin:0 auto}
+.lli{display:flex;align-items:center;gap:.8rem;padding:1.4rem 0;border-bottom:1px solid var(--bl);font-size:.95rem;color:var(--ab);text-decoration:none;cursor:pointer;transition:all .3s}
+.lli:first-child{border-top:1px solid var(--bl)}
+.lli:hover{color:var(--ac)}
+.lli:hover .la{transform:translateX(4px)}
+.la{transition:transform .3s}
+.ll-img img{width:100%;height:420px;object-fit:cover;display:block}
+
+/* Metrics grid */
+.mg{max-width:1200px;margin:0 auto}
+.mr{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.mc{position:relative;min-height:370px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;padding:2rem}
+.mc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 8s ease}
+.mc:hover img{transform:scale(1.05)}
+.mo{position:absolute;inset:0;background:rgba(14,42,47,.45)}
+.mc.so{background:var(--ac)}.mc.so .mo{display:none}
+.mz{position:relative;z-index:2}
+.mz h3{font-family:var(--sf);font-size:1.7rem;font-weight:400;color:var(--w);margin-bottom:.35rem}
+.mz p{font-size:.85rem;color:rgba(255,255,255,.8);line-height:1.5}
+.mr2{display:grid;grid-template-columns:1.2fr .8fr;gap:4px;margin-top:4px}
+.mcw{position:relative;min-height:330px;overflow:hidden;display:flex;flex-direction:column;padding:2rem}
+.mcw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 8s ease}
+.mcw:hover img{transform:scale(1.05)}
+.mcw .mo{background:rgba(14,42,47,.35)}
+.mcw.so{background:var(--ab)}.mcw.so .mo{display:none}
+
+/* Service lineup */
+.svc-g{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5rem;margin-top:3rem}
+.svc-c{opacity:0;transform:translateY(30px)}.svc-c.v{animation:fadeUp .7s ease forwards}
+.svc-c h3{font-family:var(--sf);font-size:1.4rem;font-weight:400;line-height:1.2;color:var(--tx);margin-bottom:.8rem}
+.svc-c p{font-size:.87rem;line-height:1.65;color:var(--tb);margin-bottom:1.5rem}
+.svc-l{display:flex;align-items:center;gap:.5rem;font-size:.87rem;color:var(--tx);text-decoration:none;padding-bottom:.5rem;border-bottom:1px solid var(--sal);transition:all .3s;width:fit-content;cursor:pointer}
+.svc-l:hover{color:var(--sal)}
+.exl{display:flex;align-items:center;gap:.6rem;font-size:.9rem;color:var(--tx);text-decoration:none;padding-bottom:.75rem;width:fit-content;transition:color .3s;cursor:pointer;margin-bottom:1rem}
+.exl.sb{border-bottom:2px solid var(--sal)}.exl.tb{border-bottom:2px solid var(--ab)}
+.exl:hover{color:var(--sal)}
+
+/* Sectors */
+.sec-g{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem}
+.sec-c{position:relative;height:420px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:2rem;cursor:pointer}
+.sec-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.sec-c:hover img{transform:scale(1.06)}
+.sec-c .so2{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,42,47,.7) 0%,transparent 60%)}
+.sec-cc{position:relative;z-index:2}
+.sec-c h3{font-family:var(--sf);font-size:1.5rem;font-weight:400;color:var(--w);margin-bottom:.25rem}
+.sec-c p{font-size:.85rem;color:rgba(255,255,255,.75)}
+
+/* WWU carousel */
+.wwu{background:var(--teal);padding:5rem 3rem;overflow:hidden}
+.wwu-inner{max-width:1200px;margin:0 auto}
+.wwu-arrows{display:flex;gap:1rem;margin-bottom:2rem}
+.wwu-arr{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;color:var(--w);cursor:pointer;transition:all .3s;background:none;font-size:1.1rem}
+.wwu-arr:hover{border-color:var(--w);background:rgba(255,255,255,.08)}
+.wwu-track{display:flex;gap:2.5rem;overflow-x:auto;scroll-behavior:smooth;-ms-overflow-style:none;scrollbar-width:none;padding-bottom:2rem}
+.wwu-track::-webkit-scrollbar{display:none}
+.wwu-card{min-width:300px;max-width:300px;flex-shrink:0}
+.wwu-card h3{font-family:var(--sf);font-size:1.4rem;font-weight:400;color:var(--w);margin-bottom:.75rem;line-height:1.25}
+.wwu-card p{font-size:.88rem;color:var(--tl);line-height:1.65}
+.wwu-bar{height:2px;background:rgba(255,255,255,.1);margin-top:1rem;border-radius:1px}
+
+/* Founder */
+.fc-img{width:100%;height:450px;object-fit:cover;display:block}
+.fc-name{font-family:var(--sf);font-size:1.8rem;font-weight:400;color:var(--tx);margin-bottom:.25rem;display:flex;align-items:center;gap:.75rem}
+.fc-name .li{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:#0a66c2;border-radius:3px;color:var(--w);font-size:.7rem;font-weight:800;text-decoration:none}
+.fc-role{font-size:.88rem;font-weight:600;color:var(--tb);margin-bottom:1.25rem}
+.fc-bio p{font-size:.9rem;line-height:1.7;color:#555;margin-bottom:1rem}
+
+/* Detail blocks */
+.db{padding:5rem 3rem;border-top:1px solid var(--bl)}
+.db-i{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1.5fr;gap:4rem}
+.db-t{font-family:var(--sf);font-size:1.8rem;font-weight:400;color:var(--tx);line-height:1.2;margin-bottom:1rem}
+.db-c p{font-size:.95rem;line-height:1.75;color:var(--tb);margin-bottom:1.2rem}
+.db-c strong{color:var(--tx);font-weight:600}
+
+/* ═══ FOOTER ═══ */
+footer{background:var(--td);padding:5rem 3rem 2rem;position:relative;overflow:hidden}
+footer::after{content:'360 partners';position:absolute;bottom:.5rem;left:50%;transform:translateX(-50%);font-family:var(--sf);font-size:10rem;font-weight:300;color:rgba(255,255,255,.02);white-space:nowrap;pointer-events:none}
+.fi{max-width:1200px;margin:0 auto;position:relative;z-index:1}
+.ft{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-bottom:4rem}
+.fl-logo{font-family:var(--sn);font-size:1.4rem;font-weight:700;color:var(--w);line-height:1.15;margin-bottom:1rem}
+.fl-logo span{display:block}
+.fl-li{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid var(--tm);border-radius:3px;color:var(--w);text-decoration:none;font-size:.8rem;font-weight:800;margin-bottom:2rem;transition:all .3s}
+.fl-li:hover{border-color:var(--ab);color:var(--ab)}
+.fn{display:flex;flex-wrap:wrap;gap:1rem 2rem;margin-bottom:2rem}
+.fn a{font-size:.9rem;color:var(--tl);text-decoration:none;transition:color .3s;cursor:pointer}
+.fn a:hover{color:var(--ab)}
+.fe{display:flex;align-items:center;gap:.6rem;font-size:.9rem;color:var(--tl);text-decoration:none;transition:color .3s}
+.fe:hover{color:var(--ab)}.fe .ea{color:var(--ab)}
+.sub-l{font-size:.72rem;letter-spacing:.3em;color:var(--ab);margin-bottom:.5rem}
+.sub-h{font-family:var(--sf);font-size:1.8rem;font-weight:300;line-height:1.25;color:var(--w)}
+.sub-h .tl2{color:var(--ab)}
+.sf{margin-top:2rem}
+.sfr{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem}
+.sfi{background:transparent;border:none;border-bottom:1px solid var(--tm);padding:.7rem 0;font-family:var(--sn);font-size:.88rem;color:var(--w);outline:none;transition:border-color .3s}
+.sfi::placeholder{color:var(--tm)}.sfi:focus{border-color:var(--ab)}
+.sfc{display:flex;align-items:center;gap:.6rem;margin-bottom:1.5rem;font-size:.8rem;color:var(--tl)}
+.sfc input{width:16px;height:16px;accent-color:var(--ac)}
+.sfc a{color:var(--w);text-decoration:underline}
+.sb{background:none;border:none;border-bottom:2px solid var(--ab);padding:.4rem 0;font-family:var(--sn);font-size:.88rem;color:var(--w);cursor:pointer;transition:all .3s}
+.sb:hover{color:var(--ab)}
+.fb{display:flex;justify-content:space-between;align-items:center;padding-top:2rem;border-top:1px solid var(--bd);font-size:.75rem;color:var(--tm)}
+.fbl{display:flex;gap:1.5rem}
+.fbl a{color:var(--tm);text-decoration:none;transition:color .3s}
+.fbl a:hover{color:var(--tl)}
+
+/* Scroll reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.rv.v{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* Smooth section image parallax on scroll */
+.parallax-img{transition:transform .1s linear}
+
+@media(max-width:1024px){
+.g3{grid-template-columns:1fr;gap:2rem}
+.ll{grid-template-columns:1fr}
+.mr{grid-template-columns:1fr 1fr}
+.mr2{grid-template-columns:1fr}
+.svc-g{grid-template-columns:1fr 1fr}
+.sec-g{grid-template-columns:1fr 1fr}
+.ft{grid-template-columns:1fr}
+.db-i{grid-template-columns:1fr}
+.arc{display:none}
+}
+@media(max-width:640px){
+nav{padding:.9rem 1.5rem}
+.nr a:not(.cta){display:none}
+.hero-c{padding:7rem 1.5rem 3rem}
+.ws,.db,footer{padding-left:1.5rem;padding-right:1.5rem}
+.mr{grid-template-columns:1fr}
+.svc-g,.sec-g{grid-template-columns:1fr}
+.sfr{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="pl-text"><span>360</span><span>partners</span></div>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a class="nl" onclick="go('home')"><span>360</span><span>partners</span></a>
+  <div class="nr">
+    <a onclick="go('about')" data-p="about">About</a>
+    <a onclick="go('services')" data-p="services">Services</a>
+    <a onclick="go('sectors')" data-p="sectors">Sectors</a>
+    <a onclick="go('strategies')" data-p="strategies">Strategies</a>
+    <a onclick="go('candidates')" data-p="candidates">Candidates</a>
+    <a class="cta" onclick="go('contact')">Let's talk</a>
+  </div>
+</nav>
+
+<!-- ═══ HOME ═══ -->
+<div class="page active" id="p-home">
+<section class="hero" id="homeHero">
+  <div class="hero-bg" id="homeBg" style="background-image:url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1920&q=85')"></div>
+  <div class="hero-grad"></div>
+  <div class="arc arc1" id="arc1"></div>
+  <div class="arc arc2" id="arc2"></div>
+  <div class="hero-c">
+    <h1>
+      <span class="h1-line"><span class="h1-text" id="ht1">Enduring</span></span>
+      <span class="h1-line"><span class="h1-text" id="ht2">Trust.</span></span>
+    </h1>
+    <p class="hero-sub" id="hSub">Trust is the foundation of every great leadership decision. We build compounding relationships rooted in trust.</p>
+    <div class="hero-links" id="hLinks">
+      <a class="hl act" id="hl1" onclick="go('services')"><span class="a">→</span> Services</a>
+      <a class="hl" id="hl2" onclick="go('sectors')"><span class="a">→</span> Sectors</a>
+      <a class="hl" id="hl3" onclick="go('strategies')"><span class="a">→</span> Strategies</a>
+      <a class="hl" id="hl4" onclick="go('candidates')"><span class="a">→</span> Candidates</a>
+    </div>
+  </div>
+  <div class="hero-loc" id="hLoc">Dubai Marina, UAE</div>
+</section>
+
+<section class="ws">
+  <div class="ws-inner g3">
+    <div class="rv"><div class="sl gr">3 6 0 &nbsp; p a r t n e r s</div><h2 class="big-s">We exist as an extension of our close community to help them build world class businesses via deep rooted relationships</h2></div>
+    <div class="rv d1"><p><strong>360 partners</strong> connects high-growth businesses with exceptional fractional and full-time professionals across operations, finance, technology, and strategy.</p><p>We focus on working with people we genuinely enjoy partnering with. We then work with them over and over again. That's how we build trust, keep learning and how we deliver consistently.</p><p>Our role is to connect the best investors with world-class operators at the moments that matter most.</p><p><strong>But we go further than search.</strong></p></div>
+    <div class="rv d2"><p>We sit within the ecosystem — helping shape leadership teams, challenging, solving problems for our clients, supporting transactions, and staying close long after a placement is made to keep building.</p><p>We're not driven by mandates. We're driven by relationships that compound over time and creating better outcomes every time we partner with our community.</p></div>
+  </div>
+</section>
+
+<section style="padding:0 3rem 5rem;background:var(--w)">
+  <div class="ll">
+    <div>
+      <a class="lli rv" onclick="go('about')"><span class="la">→</span> About Us</a>
+      <a class="lli rv d1" onclick="go('services')"><span class="la">→</span> Services</a>
+      <a class="lli rv d2" onclick="go('sectors')"><span class="la">→</span> Sectors</a>
+      <a class="lli rv d3" onclick="go('strategies')"><span class="la">→</span> Strategies</a>
+      <a class="lli rv d4" onclick="go('candidates')"><span class="la">→</span> Candidates</a>
+    </div>
+    <div class="ll-img rv d2"><img src="https://images.unsplash.com/photo-1546412414-e1885259563a?w=800&q=80" alt=""></div>
+  </div>
+</section>
+
+<section style="padding:0 3rem 4rem;background:var(--w)">
+  <div class="mg">
+    <div class="mr">
+      <div class="mc rv"><img src="https://images.unsplash.com/photo-1597659840241-37e2b9c2f1ff?w=600&q=80" alt=""><div class="mo"></div><div class="mz"><h3>Global</h3><p>Are we accessing the best talent?</p></div></div>
+      <div class="mc so rv d1"><div class="mz"><h3>Repeat</h3><p>Did the relationship continue?</p></div></div>
+      <div class="mc rv d2"><img src="https://images.unsplash.com/photo-1526495124232-a04e1849168c?w=600&q=80" alt=""><div class="mo"></div><div class="mz"><h3>Advocated</h3><p>Did they recommend us?</p></div></div>
+      <div class="mc rv d3"><img src="https://images.unsplash.com/photo-1546412414-e1885259563a?w=600&q=80" alt=""><div class="mo"></div><div class="mz"><h3>Impact</h3><p>Did the hire move the business forward?</p></div></div>
+    </div>
+    <div class="mr2">
+      <div class="mcw rv"><img src="https://images.unsplash.com/photo-1582407947092-40b2fdb941e0?w=800&q=80" alt=""><div class="mo"></div></div>
+      <div class="mcw so rv d1"><div class="mz"><h3>Challenged</h3><p>Did we push their thinking?</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="ws" style="position:relative;overflow:hidden">
+  <div style="position:absolute;right:-8%;top:0;width:450px;height:450px;border-radius:50%;border:1px solid var(--ab);opacity:.12;pointer-events:none"></div>
+  <div style="position:absolute;left:-5%;bottom:10%;width:350px;height:350px;border-radius:50%;border:1px solid var(--sal);opacity:.12;pointer-events:none"></div>
+  <div class="ws-inner" style="position:relative;z-index:1">
+    <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:3rem;align-items:end;margin-bottom:3rem">
+      <div><div class="sl tl rv">s e c t o r s &nbsp; e x p e r t i s e</div><h2 class="st rv d1"><span class="ta">Three specialist sectors</span> – chosen for where leadership drives outsized value creation.</h2></div>
+      <a class="exl tb rv d2" onclick="go('sectors')"><span>→</span> Explore Sectors</a>
+    </div>
+    <div class="sec-g">
+      <div class="sec-c rv"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85f1d7?w=600&q=80" alt=""><div class="so2"></div><div class="sec-cc"><h3>Private Capital</h3><p>PE, VC & growth investors</p></div></div>
+      <div class="sec-c rv d1"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&q=80" alt=""><div class="so2"></div><div class="sec-cc"><h3>Technology</h3><p>Scaling startups & digital</p></div></div>
+      <div class="sec-c rv d2"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80" alt=""><div class="so2"></div><div class="sec-cc"><h3>Business & Financial Services</h3><p>Banking, advisory & consulting</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="ws" style="position:relative;overflow:hidden">
+  <div style="position:absolute;left:-12%;top:5%;width:500px;height:500px;border-radius:50%;border:1px solid var(--sal);opacity:.18;pointer-events:none"></div>
+  <div class="ws-inner" style="position:relative;z-index:1">
+    <div class="sl sal rv">s e r v i c e &nbsp; l i n e u p</div>
+    <h2 class="st rv d1">Helping build<br><span class="sa">what comes next</span></h2>
+    <a class="exl sb rv d2" onclick="go('services')"><span>→</span> Explore Services</a>
+    <div class="svc-g">
+      <div class="svc-c rv"><h3>Executive search</h3><p>Senior appointments, delivered with discretion and rigour.</p><a class="svc-l" onclick="go('services')">→ Learn More</a></div>
+      <div class="svc-c rv d1"><h3>Leadership team builds</h3><p>Multi-hire leadership hiring campaigns to support growth, integration and transformation.</p><a class="svc-l" onclick="go('services')">→ Learn More</a></div>
+      <div class="svc-c rv d2"><h3>Thesis creation & expert network</h3><p>We open up our network of operators, advisors and specialists to help shape your investment thesis.</p><a class="svc-l" onclick="go('services')">→ Learn More</a></div>
+      <div class="svc-c rv d3"><h3>Advisory & support</h3><p>Practical help across incentives, benchmarking, org design and leadership reviews.</p><a class="svc-l" onclick="go('services')">→ Learn More</a></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<div class="page" id="p-about">
+<section class="hero"><div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=1920&q=85');opacity:1;transform:scale(1)"></div><div class="hero-grad"></div><div class="arc arc1" style="opacity:1;transform:translateY(-50%) scale(1)"></div><div class="arc arc2" style="opacity:1;transform:translateY(-50%) scale(1)"></div><div class="hero-c"><div class="sl rv" style="color:var(--tl)">a b o u t &nbsp; u s</div><h1 class="rv d1" style="font-size:clamp(3rem,6vw,5rem)">Relationships that compound.</h1><p class="hero-sub rv d2" style="opacity:1;transform:none">A partner for building leadership teams for enduring businesses.</p><div class="hero-links rv d3" style="opacity:1;transform:none"><a class="hl act" onclick="go('services')"><span class="a">→</span> Services</a><a class="hl" onclick="go('sectors')"><span class="a">→</span> Sectors</a></div></div><div class="hero-loc" style="opacity:1">London Bridge</div></section>
+<section class="ws"><div class="ws-inner"><div class="sl gr rv">3 6 0 &nbsp; p a r t n e r s</div><p class="big-s rv d1" style="margin-bottom:4rem">We built 360 Partners because we wanted to work differently — with fewer clients, over longer periods, on decisions that genuinely matter.</p><div class="g3"><div class="rv"><img src="https://images.unsplash.com/photo-1582407947092-40b2fdb941e0?w=500&q=80" alt="" style="width:100%;height:300px;object-fit:cover;margin-bottom:1rem"></div><div class="rv d1"><p>The best leadership decisions don't start with a job briefing. They start with an honest conversation about where the business is going, what's really in the way, and whether the team you have today can get you there.</p><p>We've spent our careers inside and alongside investors — building leadership teams, sitting in investment reviews, and watching which decisions create value and which ones cost it. That experience shapes everything we do.</p></div><div class="rv d2"><p>We work with investors, Boards, CEOs and founders on the hires that matter most: CEO, CFO, board appointments and Go-To-Market leadership across Private Capital backed software and services businesses.</p><p>We take on a small number of mandates at any one time, and we do them properly. Many of our client relationships span multiple hires, multiple funds and multiple years. That's the model we've built for — and it's what we find most rewarding.</p></div></div></div></section>
+<section class="wwu"><div class="wwu-inner"><div class="wwu-arrows"><button class="wwu-arr" onclick="scrollTrack(-1)">←</button><button class="wwu-arr" onclick="scrollTrack(1)">→</button></div><div class="sl" style="color:var(--ab)">w h y &nbsp; w o r k &nbsp; w i t h &nbsp; u s</div><div class="wwu-track" id="wwuTrack"><div class="wwu-card"><h3>Built for long-term partnerships</h3><p>We're not built for one-off mandates. We're built for the kind of relationships where we know your portfolio, your team and your thinking well enough to be genuinely useful — not just when a role is live, but across investment cycles.</p><div class="wwu-bar"></div></div><div class="wwu-card"><h3>Value creation focus</h3><p>Our work starts with your value creation plan. We align on outcomes, pressure-test the strategy, and define the leadership profile needed to deliver.</p><div class="wwu-bar"></div></div><div class="wwu-card"><h3>Operator-native perspective</h3><p>We bring first-hand experience from within value creation teams, combined with deep networks across the UAE, Europe and the US.</p><div class="wwu-bar"></div></div><div class="wwu-card"><h3>Partner-led engagement</h3><p>Every search is led by the partner you meet on day one. No delegation — just direct, senior engagement from conversation through to onboarding.</p><div class="wwu-bar"></div></div><div class="wwu-card"><h3>Discretion as standard</h3><p>We work on mandates that are commercially sensitive by nature. Confidentiality, care and judgment are baked into how we operate.</p><div class="wwu-bar"></div></div></div></div></section>
+<section class="ws"><div class="ws-inner"><p class="big-s rv" style="margin-bottom:3rem"><span style="color:var(--ab)">Built on relationships</span> – led by the person you meet on day one.</p><div style="max-width:600px" class="rv d1"><div class="fc-img" style="height:450px;background:url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=600&q=80') center/cover;margin-bottom:1.5rem"></div><h3 class="fc-name">Abbie Bowtell <a href="https://linkedin.com/in/abbiebowtell" class="li" target="_blank">in</a></h3><div class="fc-role">Founder of 360Partners</div><div class="fc-bio"><p>After a decade at <strong>Goldman Sachs,</strong> working across London and Dubai, and helping scale <strong>20VC</strong> from launch to a $500M fund, Abbie saw the same pattern everywhere: when the right operators are embedded early, performance compounds.</p><p>She founded <strong>360Partners</strong> to give executives flexible access to exceptional talent — experienced professionals who integrate quickly and deliver from day one.</p></div></div></div></section>
+</div>
+
+<!-- ═══ SERVICES ═══ -->
+<div class="page" id="p-services">
+<section class="hero"><div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1520583457224-aee11bad5112?w=1920&q=85');opacity:1;transform:scale(1)"></div><div class="hero-grad"></div><div class="arc arc1" style="opacity:1;transform:translateY(-50%) scale(1)"></div><div class="arc arc2" style="opacity:1;transform:translateY(-50%) scale(1)"></div><div class="hero-c"><div class="sl rv" style="color:var(--tl)">s e r v i c e s</div><h1 class="rv d1" style="font-size:clamp(2.5rem,5.5vw,4.5rem)">Find the leader.<br>Build the team.<br>Shape what's next.</h1><p class="hero-sub rv d2" style="opacity:1;transform:none">Whether it's a critical executive hire, a leadership team-build, or introducing the right people to shape your strategy — you work directly with senior partners.</p><div class="hero-links rv d3" style="opacity:1;transform:none"><a class="hl"><span class="a">↓</span> Executive Search</a><a class="hl"><span class="a">↓</span> Leadership Team Builds</a><a class="hl"><span class="a">↓</span> Fractional Talent</a><a class="hl"><span class="a">↓</span> Advisory</a></div></div><div class="hero-loc" style="opacity:1">DIFC, Dubai</div></section>
+<section class="ws" style="position:relative;overflow:hidden"><div style="position:absolute;left:-12%;top:5%;width:500px;height:500px;border-radius:50%;border:1px solid var(--sal);opacity:.18;pointer-events:none"></div><div class="ws-inner" style="position:relative;z-index:1"><div class="sl sal rv">s e r v i c e &nbsp; l i n e u p</div><h2 class="st rv d1">Helping build<br><span class="sa">what comes next</span></h2><a class="exl sb rv d2"><span>→</span> Explore Services</a><div class="svc-g"><div class="svc-c rv"><h3>Executive search</h3><p>Senior appointments, delivered with discretion and rigour.</p><a class="svc-l">→ Learn More</a></div><div class="svc-c rv d1"><h3>Leadership team builds</h3><p>Multi-hire leadership hiring campaigns to support growth, integration and transformation.</p><a class="svc-l">→ Learn More</a></div><div class="svc-c rv d2"><h3>Thesis creation & expert network</h3><p>We open up our network of operators, advisors and specialists to help shape your investment thesis.</p><a class="svc-l">→ Learn More</a></div><div class="svc-c rv d3"><h3>Advisory & support</h3><p>Practical help across incentives, benchmarking, org design and leadership reviews.</p><a class="svc-l">→ Learn More</a></div></div></div></section>
+<div class="db"><div class="db-i"><div><h3 class="db-t rv">Executive Search</h3></div><div class="db-c rv d1"><p>We specialise in senior appointments across C-suite, board and functional leadership roles. Every search is partner-led from day one — we don't delegate to junior teams or rely on database matching.</p><p>We take the time to deeply understand your business, your strategy and your culture before we begin. That means fewer, better conversations with candidates who genuinely fit.</p><p><strong>Typical mandates:</strong> CEO, CFO, CTO, COO, VP Engineering, VP Product, Board Directors, Operating Partners.</p></div></div></div>
+<div class="db"><div class="db-i"><div><h3 class="db-t rv">Leadership Team Builds</h3></div><div class="db-c rv d1"><p>When a business needs to build out an entire leadership layer — whether post-investment, through rapid growth, or during transformation — a different approach is needed.</p><p>We design hiring roadmaps, sequence roles for maximum impact, and manage the entire process as an embedded partner. This isn't headhunting at volume — it's strategic team construction.</p></div></div></div>
+<div class="db"><div class="db-i"><div><h3 class="db-t rv">Fractional Talent</h3></div><div class="db-c rv d1"><p>Not every role needs a full-time hire. Sometimes you need a seasoned CFO for three days a week, a CTO to architect the next phase, or an operator to run a critical workstream while you hire permanently.</p><p>We maintain a curated network of exceptional fractional professionals across finance, technology, operations and strategy — all pre-vetted, all experienced in high-growth environments.</p></div></div></div>
+<div class="db"><div class="db-i"><div><h3 class="db-t rv">Advisory & Support</h3></div><div class="db-c rv d1"><p>Beyond search, we provide practical advisory support on the decisions that surround leadership hiring: compensation benchmarking, incentive design, org structure, role scoping and leadership assessment.</p><p>We've sat in enough investment committees and board meetings to know which questions to ask — and which ones to help you answer before they're asked.</p></div></div></div>
+</div>
+
+<!-- ═══ SECTORS ═══ -->
+<div class="page" id="p-sectors">
+<section class="hero"><div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1549944850-84e00be4203b?w=1920&q=85');opacity:1;transform:scale(1)"></div><div class="hero-grad"></div><div class="arc arc1" style="opacity:1;transform:translateY(-50%) scale(1)"></div><div class="arc arc2" style="opacity:1;transform:translateY(-50%) scale(1)"></div><div class="hero-c"><div class="sl rv" style="color:var(--tl)">s e c t o r s</div><h1 class="rv d1" style="font-size:clamp(2.5rem,5.5vw,4.5rem)">Depth over<br>breadth.</h1><p class="hero-sub rv d2" style="opacity:1;transform:none">We focus on three sectors where leadership decisions create outsized value — and where long-term partnership matters most.</p><div class="hero-links rv d3" style="opacity:1;transform:none"><a class="hl"><span class="a">↓</span> Private Capital</a><a class="hl"><span class="a">↓</span> Technology</a><a class="hl"><span class="a">↓</span> Financial Services</a></div></div><div class="hero-loc" style="opacity:1">Canary Wharf, London</div></section>
+<section class="ws" style="position:relative;overflow:hidden"><div style="position:absolute;right:-8%;top:0;width:450px;height:450px;border-radius:50%;border:1px solid var(--ab);opacity:.12;pointer-events:none"></div><div class="ws-inner"><div class="sec-g"><div class="sec-c rv"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85f1d7?w=600&q=80" alt=""><div class="so2"></div><div class="sec-cc"><h3>Private Capital</h3><p>PE, VC & growth investors</p></div></div><div class="sec-c rv d1"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&q=80" alt=""><div class="so2"></div><div class="sec-cc"><h3>Technology</h3><p>Scaling startups & digital</p></div></div><div class="sec-c rv d2"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80" alt=""><div class="so2"></div><div class="sec-cc"><h3>Business & Financial Services</h3><p>Banking, advisory & consulting</p></div></div></div></div></section>
+<div class="db"><div class="db-i"><div><h3 class="db-t rv">Private Capital</h3></div><div class="db-c rv d1"><p>We work with PE, VC and growth equity investors who understand that leadership is the single biggest lever for value creation. Our experience inside portfolio value creation teams gives us a perspective most search firms simply don't have.</p><p><strong>Typical roles:</strong> Portfolio CEOs, CFOs, COOs, Operating Partners, Value Creation leads, Board appointments.</p></div></div></div>
+<div class="db"><div class="db-i"><div><h3 class="db-t rv">Technology</h3></div><div class="db-c rv d1"><p>From Series A to pre-IPO, we help scaling technology businesses find the leadership they need to move to the next stage. We understand the difference between a startup operator and a scale-up executive — and when each is right.</p><p><strong>Typical roles:</strong> CTO, VP Engineering, VP Product, Chief Data Officer, GM, Country Managers.</p></div></div></div>
+<div class="db"><div class="db-i"><div><h3 class="db-t rv">Business & Financial Services</h3></div><div class="db-c rv d1"><p>We work with banks, advisory firms, wealth managers and professional services businesses on leadership appointments that shape direction. Our network across London, Dubai and the broader Middle East gives us reach where it matters.</p><p><strong>Typical roles:</strong> CEO, CFO, CRO, Head of Strategy, Head of Digital, Regional Managing Directors.</p></div></div></div>
+</div>
+
+<!-- ═══ STRATEGIES ═══ -->
+<div class="page" id="p-strategies">
+<section class="hero"><div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1559628233-100c798642d4?w=1920&q=85');opacity:1;transform:scale(1)"></div><div class="hero-grad"></div><div class="arc arc1" style="opacity:1;transform:translateY(-50%) scale(1)"></div><div class="arc arc2" style="opacity:1;transform:translateY(-50%) scale(1)"></div><div class="hero-c"><div class="sl rv" style="color:var(--tl)">s t r a t e g i e s</div><h1 class="rv d1" style="font-size:clamp(2.5rem,5.5vw,4.5rem)">Investor strategy shapes leadership decisions.</h1><p class="hero-sub rv d2" style="opacity:1;transform:none">Different ownership models demand different leaders — whether that's building patiently over time or driving rapid value creation.</p><div class="hero-links rv d3" style="opacity:1;transform:none"><a class="hl"><span class="a">↓</span> Private Equity</a><a class="hl"><span class="a">↓</span> Growth Capital</a></div></div><div class="hero-loc" style="opacity:1">Abu Dhabi, UAE</div></section>
+<div class="db"><div class="db-i"><div><h3 class="db-t rv">Private Equity</h3></div><div class="db-c rv d1"><p>PE-backed businesses operate on a defined timeline with clear value creation goals. That demands leaders who can hit the ground running, navigate board dynamics, and deliver transformation within fund cycles.</p><p>We understand the PE operating model — from 100-day plans to exit preparation — and we tailor every search to the investment thesis, not just the role spec.</p></div></div></div>
+<div class="db"><div class="db-i"><div><h3 class="db-t rv">Growth Capital</h3></div><div class="db-c rv d1"><p>Growth-stage businesses need leaders who can balance ambition with operational rigour. The transition from founder-led to professionally managed is one of the hardest things in business — and getting the leadership right is everything.</p><p>We've seen what works at this stage: leaders who bring structure without killing speed, who can build teams while still getting their hands dirty.</p></div></div></div>
+</div>
+
+<!-- ═══ CANDIDATES ═══ -->
+<div class="page" id="p-candidates">
+<section class="hero"><div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1518684079-3c830dcef090?w=1920&q=85');opacity:1;transform:scale(1)"></div><div class="hero-grad"></div><div class="arc arc1" style="opacity:1;transform:translateY(-50%) scale(1)"></div><div class="arc arc2" style="opacity:1;transform:translateY(-50%) scale(1)"></div><div class="hero-c"><h1 class="rv" style="font-size:clamp(3.5rem,7vw,6rem)">Talent is everything</h1><div class="hero-links rv d1" style="opacity:1;transform:none"><a class="hl act" onclick="go('contact')"><span class="a">→</span> Contact Us</a></div></div><div class="hero-loc" style="opacity:1">The Shard, London</div></section>
+<section class="ws"><div class="ws-inner g3"><div class="rv"><div class="sl gr">f o r &nbsp; c a n d i d a t e s</div><h2 class="big-s">We represent opportunities, not just roles.</h2></div><div class="rv d1"><p>We work with a small number of exceptional businesses on leadership appointments that genuinely shape direction. If we reach out, it's because we think there's a real fit — not because we're filling a quota.</p><p>We take the time to understand what matters to you: what kind of business you want to be part of, what stage excites you, what you're optimising for next.</p></div><div class="rv d2"><p>Every conversation is confidential and low-pressure. We're happy to build a relationship over time — the best outcomes often come from conversations that started months or years before the right role appeared.</p><p><strong>If you're a senior operator or executive interested in connecting, we'd love to hear from you.</strong></p></div></div></section>
+</div>
+
+<!-- ═══ CONTACT ═══ -->
+<div class="page" id="p-contact">
+<section class="hero" style="min-height:60vh;align-items:flex-end;padding-bottom:4rem"><div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1920&q=85');opacity:1;transform:scale(1)"></div><div class="hero-grad"></div><div class="arc arc1" style="opacity:1;transform:translateY(-50%) scale(1)"></div><div class="arc arc2" style="opacity:1;transform:translateY(-50%) scale(1)"></div><div class="hero-c"><h1 class="rv" style="font-size:clamp(3rem,6vw,5rem)">Let's talk.</h1><p class="hero-sub rv d1" style="opacity:1;transform:none">Whether you're hiring, exploring a move, or just want to connect — we'd love to hear from you.</p></div><div class="hero-loc" style="opacity:1">Dubai, UAE</div></section>
+<section class="ws" style="background:linear-gradient(180deg,var(--off) 0%,var(--w) 100%)"><div style="max-width:700px;margin:0 auto;text-align:center"><h2 class="st rv" style="text-align:center;margin-bottom:2rem"><span class="ta">Get in Touch</span> with us Today</h2><div class="rv d1" style="background:var(--w);border-radius:12px;padding:2.5rem;box-shadow:0 4px 30px rgba(0,0,0,.05);text-align:left"><div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem"><div><label style="font-size:.73rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:.4rem">Name</label><input type="text" placeholder="John Doe" style="width:100%;background:var(--off);border:1px solid var(--bl);border-radius:8px;padding:.85rem 1rem;font-family:var(--sn);font-size:.92rem;outline:none"></div><div><label style="font-size:.73rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:.4rem">Email</label><input type="email" placeholder="john@example.com" style="width:100%;background:var(--off);border:1px solid var(--bl);border-radius:8px;padding:.85rem 1rem;font-family:var(--sn);font-size:.92rem;outline:none"></div></div><div style="margin-bottom:1.5rem"><label style="font-size:.73rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:.4rem">Message</label><textarea placeholder="How can we help you?" style="width:100%;min-height:120px;background:var(--off);border:1px solid var(--bl);border-radius:8px;padding:.85rem 1rem;font-family:var(--sn);font-size:.92rem;outline:none;resize:vertical"></textarea></div><button style="width:100%;padding:1rem;background:var(--ab);color:var(--w);font-family:var(--sn);font-size:.92rem;font-weight:600;border:none;border-radius:8px;cursor:pointer;transition:all .3s" onmouseover="this.style.background='#4dd4b4'" onmouseout="this.style.background='var(--ab)'">Send Message →</button></div></div></section>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="fi">
+    <div class="ft">
+      <div>
+        <div class="fl-logo"><span>360</span><span>partners</span></div>
+        <a href="https://linkedin.com" class="fl-li" target="_blank">in</a>
+        <div class="fn"><a onclick="go('home')">Home</a><a onclick="go('about')">About</a><a onclick="go('services')">Services</a><a onclick="go('sectors')">Sectors</a><a onclick="go('strategies')">Strategies</a><a onclick="go('candidates')">Candidates</a><a onclick="go('contact')">Contact</a></div>
+        <a href="mailto:abbie@360partners.co" class="fe"><span class="ea">→</span> abbie@360partners.co</a>
+      </div>
+      <div>
+        <div class="sub-l">s u b s c r i b e</div>
+        <h3 class="sub-h">Useful, concise, and infrequent.<br><span class="tl2">No spam.</span></h3>
+        <div class="sf"><div class="sfr"><input type="text" class="sfi" placeholder="Name"><input type="email" class="sfi" placeholder="Email"></div><label class="sfc"><input type="checkbox"> I have read and agree to your <a href="#">Privacy Policy</a></label><button class="sb">Subscribe Now</button></div>
+      </div>
+    </div>
+    <div class="fb"><div class="fbl"><a href="#">Cookie Policy</a><a href="#">Privacy Policy</a></div><div>© 2025 360Partners Ltd</div></div>
+  </div>
+</footer>
+
+<script>
+// ═══ CINEMATIC HOME ENTRY SEQUENCE ═══
+function playHomeEntry() {
+  const bg = document.getElementById('homeBg');
+  const a1 = document.getElementById('arc1');
+  const a2 = document.getElementById('arc2');
+  const t1 = document.getElementById('ht1');
+  const t2 = document.getElementById('ht2');
+  const sub = document.getElementById('hSub');
+  const links = document.getElementById('hLinks');
+  const hl1 = document.getElementById('hl1');
+  const hl2 = document.getElementById('hl2');
+  const hl3 = document.getElementById('hl3');
+  const hl4 = document.getElementById('hl4');
+  const loc = document.getElementById('hLoc');
+
+  // Sequence
+  setTimeout(() => bg.classList.add('animate'), 200);
+  setTimeout(() => { a1.classList.add('draw'); }, 800);
+  setTimeout(() => { a2.classList.add('draw'); }, 1100);
+  setTimeout(() => t1.classList.add('show'), 1200);
+  setTimeout(() => t2.classList.add('show'), 1500);
+  setTimeout(() => sub.classList.add('show'), 1900);
+  setTimeout(() => { links.style.opacity='1';links.style.transform='none'; }, 2200);
+  setTimeout(() => hl1.classList.add('show'), 2300);
+  setTimeout(() => hl2.classList.add('show'), 2450);
+  setTimeout(() => hl3.classList.add('show'), 2600);
+  setTimeout(() => hl4.classList.add('show'), 2750);
+  setTimeout(() => loc.classList.add('show'), 2900);
+}
+
+// ═══ PRELOADER ═══
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('preloader').classList.add('hide');
+    document.getElementById('mainNav').classList.add('show');
+    playHomeEntry();
+  }, 1400);
+});
+
+// ═══ SCROLL REVEAL ═══
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('v'); });
+}, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+
+// ═══ PAGE ROUTING ═══
+function go(page) {
+  document.querySelectorAll('.page').forEach(p => { p.classList.remove('active'); p.style.display = 'none'; });
+  const t = document.getElementById('p-' + page);
+  if (t) { t.style.display = 'block'; requestAnimationFrame(() => t.classList.add('active')); }
+  window.scrollTo({ top: 0, behavior: 'instant' });
+
+  // Nav active
+  document.querySelectorAll('.nr a[data-p]').forEach(a => a.classList.remove('act'));
+  document.querySelector(`.nr a[data-p="${page}"]`)?.classList.add('act');
+
+  // Re-observe reveals
+  setTimeout(() => { t?.querySelectorAll('.rv').forEach(el => { el.classList.remove('v'); obs.observe(el); }); }, 50);
+  history.pushState(null, '', '#' + page);
+}
+
+// ═══ WWU SCROLL ═══
+function scrollTrack(dir) {
+  const t = document.getElementById('wwuTrack');
+  if (t) t.scrollBy({ left: dir * 330, behavior: 'smooth' });
+}
+
+// ═══ NAV SCROLL ═══
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 80);
+});
+
+// ═══ HASH ═══
+window.addEventListener('DOMContentLoaded', () => {
+  const h = location.hash.replace('#', '');
+  if (h && document.getElementById('p-' + h)) go(h);
+});
+window.addEventListener('popstate', () => {
+  const h = location.hash.replace('#', '') || 'home';
+  if (document.getElementById('p-' + h)) go(h);
+});
+</script>
+</body>
+</html>
